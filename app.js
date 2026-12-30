@@ -113,7 +113,7 @@
         return `<label class="opt-card${checked ? ' checked' : ''}" data-option="${o.id}">
           <input type="radio" name="slot_${i}" value="${o.id}"${checked ? ' checked' : ''} aria-label="槽位${i + 1}${slot.title}：${o.name}">
           <span class="radio-dot"></span>
-          <div class="opt-thumb"><span class="lqip" aria-hidden="true" style="background-image:url('${LQIPS[assetKey]}')"></span><img src="${URLS[assetKey]}" alt="${o.name}${slot.title}" loading="eager" decoding="async"></div>
+          <div class="opt-thumb"><span class="lqip" aria-hidden="true" style="background-image:url('${LQIPS[assetKey]}')"></span><img src="${URLS[assetKey]}" alt="${o.name}${slot.title}" loading="lazy" decoding="async"></div>
           <div class="opt-title">${o.name}</div>
           <div class="opt-sub">${sub}</div>
         </label>`;
@@ -420,45 +420,9 @@
     toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
   }
 
-  /* ---------- 预加载：LQIP 即时预览 + 后台缓存原图 ---------- */
-
-  function schedulePreload() {
-    const start = () => preloadFusionImages();
-    if ('requestIdleCallback' in window) {
-      requestIdleCallback(start, { timeout: 1800 });
-    } else {
-      setTimeout(start, 900);
-    }
-  }
-
-  function preloadFusionImages() {
-    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    const et = (conn && conn.effectiveType) || '';
-    if (conn && (conn.saveData || /(^|-)(slow-)?2g$/.test(et))) return;
-
-    const concurrency = /3g/.test(et) ? 1 : 3;
-    const cur = currentKey();
-    const keys = Object.keys(IMG).filter(k => k.startsWith('fusion_'));
-    const ordered = keys.filter(k => k !== 'fusion_' + cur).sort((a, b) => {
-      const sa = a[7] === cur[0] ? 0 : 1;
-      const sb = b[7] === cur[0] ? 0 : 1;
-      return sa - sb;
-    });
-
-    let index = 0;
-    let active = 0;
-    const next = () => {
-      while (active < concurrency && index < ordered.length) {
-        const k = ordered[index++];
-        active++;
-        fetch(URLS[k], { cache: 'force-cache' })
-          .then(r => (r.ok ? r.blob() : null))
-          .catch(() => null)
-          .then(() => { active--; next(); });
-      }
-    };
-    next();
-  }
+  /* 说明：曾在这里后台预加载全部 48 张成品图。
+     在 GitHub Pages 等慢速网络下，这会和当前可见的图片抢带宽，导致模糊占位图停留很久，
+     所以已移除自动预加载；LQIP 仍然保证切换时立即有预览。 */
 
   /* ---------- 初始化 ---------- */
 
@@ -512,7 +476,6 @@
     bindControls();
     setupMini();
     refresh();
-    schedulePreload();
   }
 
   init();

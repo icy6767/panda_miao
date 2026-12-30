@@ -8,7 +8,7 @@
 <meta name="description" content="瓜牙拼装间：五槽位自由拼装 meme 兴趣卡，即时预览 48 种 AI 融合成品。">
 <title>瓜牙拼装间 · 五槽位 AI 融合原型</title>
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-<link rel="stylesheet" href="./style.css?v=20261230">
+<link rel="stylesheet" href="./style.css?v=2">
 </head>
 <body>
 <div class="wrap">
@@ -35,7 +35,7 @@
       </div>
       <div class="result-wrap" id="resultWrap">
         <div class="result-preview" id="resultPreview" aria-hidden="true"></div>
-        <img id="resultImage" class="result-full" src="assets/fusion_wxxxx.jpg" alt="五槽位 AI 融合后的角色成品" decoding="async">
+        <img id="resultImage" class="result-full" alt="五槽位 AI 融合后的角色成品" decoding="async" fetchpriority="high">
         <div class="tag-float">✦ AI 融合成品</div>
       </div>
       <div class="recipe-pills" id="recipePills"></div>
@@ -73,7 +73,7 @@
     <div class="sheet-head"><b id="saveTitle">保存成品图</b><button type="button" class="sheet-close" data-sheet-close="saveSheet" aria-label="关闭">×</button></div>
     <div class="sheet-image" id="saveImageWrap"><img id="savePreview" alt="当前组合的 AI 融合成品"></div>
     <p class="sheet-tip" id="saveTip">长按图片，选择「保存图片」保存到相册。</p>
-    <a class="sheet-btn" id="saveDownload" href="assets/fusion_wxxxx.jpg" download="AI融合_wxxxx.jpg">下载图片</a>
+    <a class="sheet-btn" id="saveDownload" href="#" download="AI融合_wxxxx.jpg">下载图片</a>
   </section>
 </div>
 
@@ -87,7 +87,7 @@
   </section>
 </div>
 
-<script src="./image-data.js?v=20261230"></script>
-<script src="./app.js?v=20261230"></script>
+<script src="./image-data.js?v=2"></script>
+<script src="./app.js?v=2"></script>
 </body>
 </html>
