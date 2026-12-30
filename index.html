@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no,email=no,address=no">
+<meta name="theme-color" content="#f3f0e8">
+<meta name="description" content="瓜牙拼装间：五槽位自由拼装 meme 兴趣卡，即时预览 48 种 AI 融合成品。">
+<title>瓜牙拼装间 · 五槽位 AI 融合原型</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="stylesheet" href="./style.css?v=20261230">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand"><div class="logo">🍉</div><div><h1>瓜牙拼装间</h1><p>MEME 兴趣卡 · 五槽位自由拼装原型</p></div></div>
+    <div class="ai-pill">✦ 部位由 AI 拆分 · 组合由 AI 融合</div>
+  </header>
+
+  <section class="hero">
+    <div><h2>五个槽位，拼出一只<span>新 meme</span></h2><p>从上往下依次选择饰品、头部、躯干、前肢、腿脚。每行列出可选部位，每个槽位只能勾选一个；选完后即时显示对应的 AI 融合成品。</p></div>
+    <div class="lib-count"><span id="accCountBadge">3 款饰品</span><span id="charCountBadge">2 个角色</span><span>48 种组合</span></div>
+  </section>
+
+  <main class="layout">
+    <section class="panel slots-panel">
+      <div class="panel-head"><h3>部位选择槽位</h3><span>顺序 1 → 5 · 每槽单选</span></div>
+      <div class="slots-list" id="slotsList"></div>
+    </section>
+
+    <aside class="panel stage" id="stage">
+      <div class="stage-top">
+        <div><div class="stage-title" id="resultName" aria-live="polite">瓜壳猫脸·全熊体</div><div class="stage-sub" id="resultSub">正在匹配配方</div></div>
+        <button type="button" class="save-btn" id="btnSave">保存图片</button>
+      </div>
+      <div class="result-wrap" id="resultWrap">
+        <div class="result-preview" id="resultPreview" aria-hidden="true"></div>
+        <img id="resultImage" class="result-full" src="assets/fusion_wxxxx.jpg" alt="五槽位 AI 融合后的角色成品" decoding="async">
+        <div class="tag-float">✦ AI 融合成品</div>
+      </div>
+      <div class="recipe-pills" id="recipePills"></div>
+      <div class="actions">
+        <button type="button" class="primary" id="btnRandom"><span>🎲</span> 随机一套</button>
+        <button type="button" id="btnAllBear">主体全熊</button>
+        <button type="button" id="btnAllRat">主体全鼠</button>
+      </div>
+      <div class="util-row"><button type="button" id="btnCopy">复制当前配方</button><button type="button" id="btnReset">恢复默认搭配</button></div>
+    </aside>
+  </main>
+
+  <section class="gallery-box">
+    <button type="button" class="gallery-toggle" id="btnGallery" aria-expanded="false" aria-controls="galleryBody"><span>查看全部 48 种 AI 融合成品</span><span id="galleryArrow">展开 ↓</span></button>
+    <div class="gallery-body" id="galleryBody">
+      <div class="filters" id="galleryFilters"></div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <div class="note">原型说明：当前展示的是预先由即梦 AI 拆件并融合好的 48 种结果，切换勾选时即时匹配对应成品图，不是在浏览器里叠加图片，也不是每次实时调用模型。后续新角色加入时，会扩充槽位 2–5 的部位选项与对应的融合结果。</div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">已复制</div>
+
+<button type="button" class="mini-preview" id="miniPreview" aria-label="查看当前成品大图" aria-hidden="true">
+  <span class="mini-thumb"><span class="lqip" id="miniLqip" aria-hidden="true"></span><img id="miniImg" alt="" decoding="async"></span>
+  <span class="mini-info"><span class="mini-label">当前成品</span><span class="mini-name" id="miniName">瓜壳猫脸·全熊体</span></span>
+  <span class="mini-go">看大图</span>
+</button>
+
+<div class="sheet" id="saveSheet" hidden>
+  <div class="sheet-backdrop" data-sheet-close="saveSheet"></div>
+  <section class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="saveTitle">
+    <div class="sheet-head"><b id="saveTitle">保存成品图</b><button type="button" class="sheet-close" data-sheet-close="saveSheet" aria-label="关闭">×</button></div>
+    <div class="sheet-image" id="saveImageWrap"><img id="savePreview" alt="当前组合的 AI 融合成品"></div>
+    <p class="sheet-tip" id="saveTip">长按图片，选择「保存图片」保存到相册。</p>
+    <a class="sheet-btn" id="saveDownload" href="assets/fusion_wxxxx.jpg" download="AI融合_wxxxx.jpg">下载图片</a>
+  </section>
+</div>
+
+<div class="sheet" id="copySheet" hidden>
+  <div class="sheet-backdrop" data-sheet-close="copySheet"></div>
+  <section class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="copyTitle">
+    <div class="sheet-head"><b id="copyTitle">复制配方</b><button type="button" class="sheet-close" data-sheet-close="copySheet" aria-label="关闭">×</button></div>
+    <textarea id="copyText" class="sheet-text" readonly rows="4" aria-label="当前配方文字"></textarea>
+    <p class="sheet-tip">长按上方文字全选后复制。</p>
+    <button type="button" class="sheet-btn" id="copyRetry">再试一次复制</button>
+  </section>
+</div>
+
+<script src="./image-data.js?v=20261230"></script>
+<script src="./app.js?v=20261230"></script>
+</body>
+</html>
